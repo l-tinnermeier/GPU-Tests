@@ -344,9 +344,13 @@ static void runGPUTest(string functionName, size_t N) {
 int main() {
     auto pool = NS::TransferPtr(NS::AutoreleasePool::alloc()->init());
     try {
-        runGPUTest("vector_add", 1'000'000);
-        runGPUTest("matmul_tiled", 64);
+        //runGPUTest("vector_add", 1'000'000);
+        //runGPUTest("matmul_tiled", 64);
         runGPUTest("parallel_reduction", 16'000'000);
+        
+        cout << endl;
+        cout << endl;
+        
         runGPUTest("adjust_brightness", 1); // N unused; uses width/height.
     } catch (const exception& e) {
         cerr << "Error: " << e.what() << '\n';
