@@ -14,6 +14,14 @@
     { "kind": "folder", "path": "MyTool", "target-membership": [ "MyTool" ] },
     {
       "kind": "group",
+      "name": "Frameworks",
+      "children": [
+        { "path": "<DEVELOPER>/Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS27.2.sdk/System/Library/Frameworks/Metal.framework", "target-membership": [ { "build-phase": "MyTool/frameworks", "platforms": [ "ios", "macos", "tvos", "xros" ] } ] },
+        { "path": "<DEVELOPER>/Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS27.2.sdk/System/Library/Frameworks/QuartzCore.framework", "target-membership": [ { "build-phase": "MyTool/frameworks", "platforms": [ "ios", "macos", "tvos", "watchos", "xros" ] } ] },
+        { "path": "<DEVELOPER>/Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS27.2.sdk/System/Library/Frameworks/Foundation.framework", "target-membership": [ { "build-phase": "MyTool/frameworks", "platforms": [ "ios", "macos", "tvos", "watchos", "xros" ] } ] },
+      ],
+    }, {
+      "kind": "group",
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/MyTool", "id": "000000000000000000000120", "type": "compiled.mach-o.executable", "index": false },
@@ -34,7 +42,9 @@
       "build-settings": {
         "CLANG_ENABLE_MODULES": "YES",
         "CODE_SIGN_STYLE": "Automatic",
+        "HEADER_SEARCH_PATHS": "$(PROJECT_DIR)/metal-cpp-main",
         "MACOSX_DEPLOYMENT_TARGET": "26.3",
+        "METAL_LIBRARY_FILE_BASE": "gpu_tests",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "SDKROOT": "auto",
         "SUPPORTED_PLATFORMS": "$(AVAILABLE_PLATFORMS)",
@@ -99,6 +109,10 @@
     "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
     "GCC_WARN_UNUSED_FUNCTION": "YES",
     "GCC_WARN_UNUSED_VARIABLE": "YES",
+    "HEADER_SEARCH_PATHS": [
+      "$(inherited)",
+      "$(SRCROOT)/metal-cpp-main",
+    ],
     "IPHONEOS_DEPLOYMENT_TARGET": "27.2",
     "LOCALIZATION_PREFERS_STRING_CATALOGS": "YES",
     "MACOSX_DEPLOYMENT_TARGET": "27.0",
